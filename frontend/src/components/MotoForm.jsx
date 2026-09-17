@@ -5,15 +5,15 @@ import '../assets/styles/components/motoForm.css';
 export default function MotoForm() {
   const {
     moto,
-    initialLoading,
-    error,
-    id,
-    handleChange,
-    handleSubmit,
-    handleCancel,
-    formErrors,
-    validateField,
-    handleRemoveImage // <-- NUEVO: Desestructuramos la función para eliminar la imagen
+  initialLoading,
+  error,
+  id,
+  handleChange,
+  handleSubmit,
+  handleCancel,
+  formErrors,
+  handleFieldValidation, // ✅ Cambiado de validateField a handleFieldValidation
+  handleRemoveImage 
   } = useMotoForm();
 
   if (error && !formErrors.dominio) {
@@ -28,7 +28,7 @@ export default function MotoForm() {
   // Función para manejar cambios con validación inmediata
   const handleInputChange = (e) => {
     handleChange(e);
-    validateField(e.target.name, e.target.value);
+    handleFieldValidation(e.target.name, e.target.value);
   };
 
   return (
