@@ -4,13 +4,15 @@ import api from '../services/api';
 
 export default function useMotos() {
   const [motos, setMotos] = useState([]);
-  const [dominio, setDominio] = useState('');
+  const [busqueda, setBusqueda] = useState('');
   const [loading, setLoading] = useState(false);
 
   const cargarMotos = useCallback(async () => {
     setLoading(true);
     try {
-      const res = await api.get('/motos', { params: { dominio: dominio || undefined } });
+      const res = await api.get('/motos', {
+        params: { busqueda: busqueda.trim() || undefined },
+      });
       setMotos(res.data.motos || []);
     } catch (err) {
       console.error('Error al cargar motos:', err);
@@ -18,7 +20,7 @@ export default function useMotos() {
     } finally {
       setLoading(false);
     }
-  }, [dominio]);
+  }, [busqueda]);
 
   const borrarMoto = async (id) => {
     if (window.confirm('¿Borrar esta moto?')) {
@@ -45,7 +47,7 @@ export default function useMotos() {
         setLoading(true);
         await api.post('/motos/reset');
         alert('✅ ¡Listo! La tabla está vacía. El próximo ID será 1.');
-        setDominio(''); // Limpiar búsqueda
+        setBusqueda(''); // Limpiar búsqueda
         setTimeout(() => {
           cargarMotos(); // Forzar recarga inmediata
         }, 100);
@@ -65,8 +67,8 @@ export default function useMotos() {
 
   return {
     motos,
-    dominio,
-    setDominio,
+    busqueda,
+    setBusqueda,
     loading,
     cargarMotos,
     borrarMoto,

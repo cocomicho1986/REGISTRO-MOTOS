@@ -1,3 +1,4 @@
+// backend/routes/motoRoutes.js
 const express = require('express');
 const router = express.Router();
 const { requireAuth } = require('../middleware/jwtAuth'); // ← Cambiado a jwtAuth

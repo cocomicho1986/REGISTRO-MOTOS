@@ -1,4 +1,4 @@
-//frontend/src/components/Navbar.jsx
+// frontend/src/components/Navbar.jsx
 import { useAuth } from "../hooks/useAuth";
 import { useNavigate, useLocation } from 'react-router-dom';
 import '../assets/styles/components/navbar.css';
@@ -13,7 +13,6 @@ export default function Navbar() {
     window.location.href = '/'; 
   };
 
-  // Solo mostrar navbar si estamos en rutas de admin
   if (!usuario || !location.pathname.startsWith('/admin')) {
     return null;
   }
@@ -21,17 +20,29 @@ export default function Navbar() {
   return (
     <nav className="navbar">
       <div>
-        <h3 className="navbar-brand">Motos reclamadas 👀</h3>
+        <h3 className="navbar-brand">Bloodborne Admin 🩸</h3>
         <div className="navbar-links">
           <button
-            onClick={() => navigate('/admin/motos')}
-            className={`nav-link ${location.pathname === '/admin/motos' ? 'active' : ''}`}
+            onClick={() => navigate('/')}
+            className="nav-link"
           >
-            Motos
+            Menú
+          </button>
+          <button
+            onClick={() => navigate('/admin/motos')}
+            className={`nav-link ${location.pathname.startsWith('/admin/motos') ? 'active' : ''}`}
+          >
+            Gemas (Motos)
+          </button>
+          <button
+            onClick={() => navigate('/admin/runas')}
+            className={`nav-link ${location.pathname.startsWith('/admin/runas') ? 'active' : ''}`}
+          >
+            Runas
           </button>
           <button
             onClick={() => navigate('/admin/usuarios')}
-            className={`nav-link ${location.pathname === '/admin/usuarios' ? 'active' : ''}`}
+            className={`nav-link ${location.pathname.startsWith('/admin/usuarios') ? 'active' : ''}`}
           >
             Usuarios
           </button>
@@ -39,12 +50,6 @@ export default function Navbar() {
       </div>
       
       <div className="nav-user-info">
-{/*
-Etapa 9: Visualización en la interfaz de usuario
-
-El componente Navbar.jsx consume el contexto de autenticación mediante useAuth(), obteniendo el objeto usuario del estado global y mostrando "Bienvenido, admin" en la interfaz, completando el ciclo de autenticación visible para el usuario.
-Archivo: frontend/src/components/Navbar.jsx -->FIN
-*/}      
         <span>Bienvenido, <strong>{usuario.nombre}</strong></span>
         <button
           onClick={handleLogout}

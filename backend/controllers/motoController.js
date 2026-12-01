@@ -60,10 +60,22 @@ const procesarImagen = (moto) => {
   return motoObj;
 };
 
+// Función auxiliar para construir el filtro unificado por dominio, marca, modelo o tipo
+const construirFiltroBusqueda = (busqueda) => {
+  if (!busqueda) return {};
+  return {
+    [Op.or]: [
+      { dominio: { [Op.like]: `%${busqueda}%` } },
+      { marca:   { [Op.like]: `%${busqueda}%` } },
+      { modelo:  { [Op.like]: `%${busqueda}%` } },
+      { tipo:    { [Op.like]: `%${busqueda}%` } },
+    ],
+  };
+};
+
 exports.listarPublica = async (req, res) => {
   try {
-    const { dominio } = req.query;
-    const where = dominio ? { dominio: { [Op.like]: `%${dominio}%` } } : {};
+    const where = construirFiltroBusqueda(req.query.busqueda);
     const motos = await Moto.findAll({ where });
     const motosProcesadas = motos.map(procesarImagen);
     res.json({ motos: motosProcesadas });
@@ -75,8 +87,7 @@ exports.listarPublica = async (req, res) => {
 
 exports.listarAdmin = async (req, res) => {
   try {
-    const { dominio } = req.query;
-    const where = dominio ? { dominio: { [Op.like]: `%${dominio}%` } } : {};
+    const where = construirFiltroBusqueda(req.query.busqueda);
     const motos = await Moto.findAll({ where });
     const motosProcesadas = motos.map(procesarImagen);
     res.json({ motos: motosProcesadas });

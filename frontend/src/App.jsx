@@ -1,4 +1,4 @@
-//frontend/src/App.jsx
+// frontend/src/App.jsx
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { AuthProvider } from './contexts/AuthContext';
 import { useAuth } from "./hooks/useAuth";
@@ -6,19 +6,21 @@ import Layout from './components/Layout/Layout';
 import LoginForm from './components/LoginForm';
 import RegisterForm from './components/RegisterForm';
 import ProfileView from './components/ProfileView';
+import MenuPrincipal from './components/MenuPrincipal';
 import MotoListPublica from './components/MotoListPublica';
 import MotoListAdmin from './components/MotoListAdmin';
 import MotoForm from './components/MotoForm';
+import RunaListPublica from './components/RunaListPublica';
+import RunaListAdmin from './components/RunaListAdmin';
+import RunaForm from './components/RunaForm';
 import UsuarioListAdmin from './components/UsuarioListAdmin';
 import UsuarioForm from './components/UsuarioForm';
 import './assets/styles/layout/app.css';
 
-// Ruta pública
 function PublicRoute({ children }) {
   return children;
 }
 
-// Ruta protegida
 function PrivateRoute({ children }) {
   const { usuario, loading } = useAuth();
   
@@ -36,17 +38,53 @@ function PrivateRoute({ children }) {
 function AppContent() {
   return (
     <Routes>
-      {/* ✅ Envolver todas las rutas principales con Layout */}
       <Route element={<Layout />}>
         <Route 
           path="/" 
+          element={
+            <PublicRoute>
+              <MenuPrincipal />
+            </PublicRoute>
+          } 
+        />
+
+        <Route 
+          path="/gema" 
           element={
             <PublicRoute>
               <MotoListPublica />
             </PublicRoute>
           } 
         />
+
+        <Route 
+          path="/runa" 
+          element={
+            <PublicRoute>
+              <RunaListPublica />
+            </PublicRoute>
+          } 
+        />
+
+        <Route 
+          path="/roca" 
+          element={
+            <PublicRoute>
+              <div style={{ textAlign: 'center', padding: '40px' }}>Sección Roca en construcción</div>
+            </PublicRoute>
+          } 
+        />
+
+        <Route 
+          path="/arma" 
+          element={
+            <PublicRoute>
+              <div style={{ textAlign: 'center', padding: '40px' }}>Sección Arma en construcción</div>
+            </PublicRoute>
+          } 
+        />
         
+        {/* Rutas Admin: Motos (Gemas) */}
         <Route 
           path="/admin/motos" 
           element={
@@ -71,7 +109,34 @@ function AppContent() {
             </PrivateRoute>
           } 
         />
+
+        {/* Rutas Admin: Runas */}
+        <Route 
+          path="/admin/runas" 
+          element={
+            <PrivateRoute>
+              <RunaListAdmin />
+            </PrivateRoute>
+          } 
+        />
+        <Route 
+          path="/admin/runas/nueva" 
+          element={
+            <PrivateRoute>
+              <RunaForm />
+            </PrivateRoute>
+          } 
+        />
+        <Route 
+          path="/admin/runas/editar/:id" 
+          element={
+            <PrivateRoute>
+              <RunaForm />
+            </PrivateRoute>
+          } 
+        />
         
+        {/* Rutas Admin: Usuarios */}
         <Route 
           path="/admin/usuarios" 
           element={
@@ -97,7 +162,6 @@ function AppContent() {
           } 
         />
         
-        {/* Nueva ruta: Perfil del usuario */}
         <Route 
           path="/profile" 
           element={
@@ -108,7 +172,6 @@ function AppContent() {
         />
       </Route>
       
-      {/* ❌ Login y Registro SIN Layout (sin footer) */}
       <Route path="/login" element={<LoginForm />} />
       <Route path="/register" element={<RegisterForm />} />
       

@@ -1,18 +1,21 @@
 // frontend/src/components/MotoListPublica.jsx
 import { useState, useEffect } from 'react';
+import { Link } from 'react-router-dom';
 import api from '../services/api';
 import '../assets/styles/components/motoListPublica.css';
 
 export default function MotoListPublica() {
   const [motos, setMotos] = useState([]);
-  const [dominio, setDominio] = useState('');
+  const [busqueda, setBusqueda] = useState('');
   const [loading, setLoading] = useState(false);
 
   useEffect(() => {
     const cargarMotos = async () => {
       setLoading(true);
       try {
-        const res = await api.get('/motos', { params: { dominio: dominio || undefined } });
+        const res = await api.get('/motos', {
+          params: { busqueda: busqueda.trim() || undefined },
+        });
         setMotos(res.data.motos || []);
       } catch (err) {
         console.error('Error al cargar motos:', err);
@@ -22,19 +25,23 @@ export default function MotoListPublica() {
       }
     };
     cargarMotos();
-  }, [dominio]);
+  }, [busqueda]);
 
   return (
     <div className="moto-list-publica-container">
+      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '10px' }}>
+        <Link to="/" className="login-link">← Volver al Menú Principal</Link>
+        <Link to="/login" className="login-link">🔐 Iniciar sesión (modo administrador)</Link>
+      </div>
+
       <h2 className="moto-list-publica-title">Motos reclamadas</h2>
-      <a href="/login" className="login-link">🔐 Iniciar sesión (modo administrador)</a>
       
       <div className="search-container-publica">
         <input
           type="text"
-          placeholder="Buscar por dominio..."
-          value={dominio}
-          onChange={(e) => setDominio(e.target.value)}
+          placeholder="Buscar por dominio, marca, modelo o tipo..."
+          value={busqueda}
+          onChange={(e) => setBusqueda(e.target.value)}
           className="search-input-publica"
         />
       </div>

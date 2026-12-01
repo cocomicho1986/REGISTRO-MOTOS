@@ -6,7 +6,7 @@ import '../assets/styles/components/motoListAdmin.css';
 
 export default function MotoListAdmin() {
   const navigate = useNavigate();
-  const { motos, dominio, setDominio, loading, borrarMoto, resetearTablaMotos } = useMotos();
+  const { motos, busqueda, setBusqueda, loading, borrarMoto, resetearTablaMotos } = useMotos();
 
   const handleCrear = () => navigate('/admin/motos/nueva');
   const handleEditar = (id) => navigate(`/admin/motos/editar/${id}`);
@@ -27,9 +27,9 @@ export default function MotoListAdmin() {
       <div className="search-container">
         <input
           type="text"
-          placeholder="Buscar por dominio..."
-          value={dominio}
-          onChange={(e) => setDominio(e.target.value)}
+          placeholder="Buscar por dominio, marca, modelo o tipo..."
+          value={busqueda}
+          onChange={(e) => setBusqueda(e.target.value)}
           className="search-input"
         />
       </div>
@@ -45,6 +45,7 @@ export default function MotoListAdmin() {
                   <th>Dominio</th>
                   <th>Marca</th>
                   <th>Modelo</th>
+                  <th>Tipo</th>
                   <th>Cédula</th>
                   <th>Uso</th>
                   <th>Vence</th>
@@ -59,6 +60,7 @@ export default function MotoListAdmin() {
                       <td data-label="Dominio">{moto.dominio || '—'}</td>
                       <td data-label="Marca">{moto.marca || '—'}</td>
                       <td data-label="Modelo">{moto.modelo || '—'}</td>
+                      <td data-label="Tipo">{moto.tipo || '—'}</td>
                       <td data-label="Cédula">{moto.cedula || '—'}</td>
                       <td data-label="Uso">{moto.uso || '—'}</td>
                       <td data-label="Vence">{moto.vence || '—'}</td>
@@ -83,7 +85,7 @@ export default function MotoListAdmin() {
                   ))
                 ) : (
                   <tr>
-                    <td colSpan="8" className="table-empty">No hay motos registradas.</td>
+                    <td colSpan="9" className="table-empty">No hay motos registradas.</td>
                   </tr>
                 )}
               </tbody>
