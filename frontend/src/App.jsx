@@ -10,6 +10,9 @@ import MenuPrincipal from './components/MenuPrincipal';
 import MotoListPublica from './components/MotoListPublica';
 import MotoListAdmin from './components/MotoListAdmin';
 import MotoForm from './components/MotoForm';
+import GemaListPublica from './components/GemaListPublica';
+import GemaListAdmin from './components/GemaListAdmin';
+import GemaForm from './components/GemaForm';
 import RunaListPublica from './components/RunaListPublica';
 import RunaListAdmin from './components/RunaListAdmin';
 import RunaForm from './components/RunaForm';
@@ -52,7 +55,7 @@ function AppContent() {
           path="/gema" 
           element={
             <PublicRoute>
-              <MotoListPublica />
+              <GemaListPublica />
             </PublicRoute>
           } 
         />
@@ -83,29 +86,29 @@ function AppContent() {
             </PublicRoute>
           } 
         />
-        
-        {/* Rutas Admin: Motos (Gemas) */}
+
+        {/* Rutas Admin: Gemas */}
         <Route 
-          path="/admin/motos" 
+          path="/admin/gemas" 
           element={
             <PrivateRoute>
-              <MotoListAdmin />
+              <GemaListAdmin />
             </PrivateRoute>
           } 
         />
         <Route 
-          path="/admin/motos/nueva" 
+          path="/admin/gemas/nueva" 
           element={
             <PrivateRoute>
-              <MotoForm />
+              <GemaForm />
             </PrivateRoute>
           } 
         />
         <Route 
-          path="/admin/motos/editar/:id" 
+          path="/admin/gemas/editar/:id" 
           element={
             <PrivateRoute>
-              <MotoForm />
+              <GemaForm />
             </PrivateRoute>
           } 
         />
@@ -132,6 +135,32 @@ function AppContent() {
           element={
             <PrivateRoute>
               <RunaForm />
+            </PrivateRoute>
+          } 
+        />
+        
+        {/* Rutas Admin: Motos */}
+        <Route 
+          path="/admin/motos" 
+          element={
+            <PrivateRoute>
+              <MotoListAdmin />
+            </PrivateRoute>
+          } 
+        />
+        <Route 
+          path="/admin/motos/nueva" 
+          element={
+            <PrivateRoute>
+              <MotoForm />
+            </PrivateRoute>
+          } 
+        />
+        <Route 
+          path="/admin/motos/editar/:id" 
+          element={
+            <PrivateRoute>
+              <MotoForm />
             </PrivateRoute>
           } 
         />

@@ -29,16 +29,22 @@ export default function Navbar() {
             Menú
           </button>
           <button
-            onClick={() => navigate('/admin/motos')}
-            className={`nav-link ${location.pathname.startsWith('/admin/motos') ? 'active' : ''}`}
+            onClick={() => navigate('/admin/gemas')}
+            className={`nav-link ${location.pathname.startsWith('/admin/gemas') ? 'active' : ''}`}
           >
-            Gemas (Motos)
+            Gemas
           </button>
           <button
             onClick={() => navigate('/admin/runas')}
             className={`nav-link ${location.pathname.startsWith('/admin/runas') ? 'active' : ''}`}
           >
             Runas
+          </button>
+          <button
+            onClick={() => navigate('/admin/motos')}
+            className={`nav-link ${location.pathname.startsWith('/admin/motos') ? 'active' : ''}`}
+          >
+            Motos
           </button>
           <button
             onClick={() => navigate('/admin/usuarios')}
