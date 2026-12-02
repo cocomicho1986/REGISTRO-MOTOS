@@ -2,7 +2,29 @@
 import useGemaForm from '../hooks/useGemaForm';
 import '../assets/styles/components/motoForm.css';
 
+const NOMBRES_CALIZ = [
+  'Caliz aflijido Loran',
+  'Pthumero ihil',
+  'Loran inferior',
+  // Descomentá y completá acá los 15 cálices restantes:
+  // 'Opcion 4',
+  // 'Opcion 5',
+  // 'Opcion 6',
+  // 'Opcion 7',
+  // 'Opcion 8',
+  // 'Opcion 9',
+  // 'Opcion 10',
+  // 'Opcion 11',
+  // 'Opcion 12',
+  // 'Opcion 13',
+  // 'Opcion 14',
+  // 'Opcion 15',
+  // 'Opcion 16',
+  // 'Opcion 17',
+  // 'Opcion 18',
+];
 const FORMAS = ['Radial', 'Triangular', 'Menguada', 'Circular', 'Sin forma'];
+const EFECTOS = ['avezado', 'ataque', 'curacion', 'veneno', 'otro'];
 const CALIDADES = Array.from({ length: 20 }, (_, i) => i + 1);
 
 export default function GemaForm() {
@@ -39,6 +61,21 @@ export default function GemaForm() {
       
       <form onSubmit={handleSubmit}>
         <div className="form-grid">
+          <div className="form-group">
+            <label className="form-label">Nombre *:</label>
+            <select
+              name="nombre"
+              value={gema.nombre || NOMBRES_CALIZ[0]}
+              onChange={handleInputChange}
+              className={`form-input ${formErrors.nombre ? 'error' : ''}`}
+            >
+              {NOMBRES_CALIZ.map((caliz) => (
+                <option key={caliz} value={caliz}>{caliz}</option>
+              ))}
+            </select>
+            {formErrors.nombre && <span className="error-message">{formErrors.nombre}</span>}
+          </div>
+
           <div className="form-group">
             <label className="form-label">Lugar / Glifo *:</label>
             <input
@@ -91,6 +128,22 @@ export default function GemaForm() {
             >
               {CALIDADES.map((num) => (
                 <option key={num} value={num}>{num}</option>
+              ))}
+            </select>
+          </div>
+
+          <div className="form-group">
+            <label className="form-label">Efecto:</label>
+            <select
+              name="efecto"
+              value={gema.efecto}
+              onChange={handleChange}
+              className="form-input"
+            >
+              {EFECTOS.map((ef) => (
+                <option key={ef} value={ef}>
+                  {ef.charAt(0).toUpperCase() + ef.slice(1)}
+                </option>
               ))}
             </select>
           </div>

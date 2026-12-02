@@ -18,7 +18,7 @@ export default function GemaListPublica() {
       <div className="search-container-publica">
         <input
           type="text"
-          placeholder="Buscar por lugar, forma, física o calidad..."
+          placeholder="Buscar por nombre, lugar, forma, física, calidad o efecto..."
           value={busqueda}
           onChange={(e) => setBusqueda(e.target.value)}
           className="search-input-publica"
@@ -33,10 +33,12 @@ export default function GemaListPublica() {
             <table className="moto-table-publica">
               <thead>
                 <tr>
+                  <th>Nombre</th>
                   <th>Lugar</th>
                   <th>Forma</th>
                   <th>Física</th>
                   <th>Calidad</th>
+                  <th>Efecto</th>
                   <th>Imagen</th>
                 </tr>
               </thead>
@@ -44,15 +46,17 @@ export default function GemaListPublica() {
                 {gemas.length > 0 ? (
                   gemas.map(gema => (
                     <tr key={gema.id}>
+                      <td data-label="Nombre">{gema.nombre || '—'}</td>
                       <td data-label="Lugar">{gema.lugar || '—'}</td>
                       <td data-label="Forma">{gema.forma || '—'}</td>
                       <td data-label="Física">{gema.fisica || '—'}</td>
                       <td data-label="Calidad">{gema.calidad ?? '—'}</td>
+                      <td data-label="Efecto">{gema.efecto || '—'}</td>
                       <td data-label="Imagen" style={{ textAlign: 'center' }}>
                         {gema.imagen ? (
                           <img 
                             src={gema.imagen} 
-                            alt={`Gema ${gema.forma}`} 
+                            alt={`Gema ${gema.nombre || gema.forma}`} 
                             className="moto-thumbnail" 
                           />
                         ) : (
@@ -63,7 +67,7 @@ export default function GemaListPublica() {
                   ))
                 ) : (
                   <tr>
-                    <td colSpan="5" className="table-empty-publica">No hay gemas registradas.</td>
+                    <td colSpan="7" className="table-empty-publica">No hay gemas registradas.</td>
                   </tr>
                 )}
               </tbody>

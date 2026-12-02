@@ -1,3 +1,4 @@
+//backend/app.js
 // Cargar el archivo .env correcto según el entorno
 const envFile = process.env.NODE_ENV === 'production' ? '.env.production' : '.env.development';
 require('dotenv').config({ path: envFile });

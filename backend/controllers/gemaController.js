@@ -38,13 +38,15 @@ const procesarImagen = (gema) => {
   return gemaObj;
 };
 
-// Filtro unificado por lugar, forma, física o calidad
+// Filtro unificado por nombre, lugar, forma, física, efecto o calidad
 const construirFiltroBusqueda = (busqueda) => {
   if (!busqueda) return {};
   const condiciones = [
+    { nombre: { [Op.like]: `%${busqueda}%` } },
     { lugar:  { [Op.like]: `%${busqueda}%` } },
     { forma:  { [Op.like]: `%${busqueda}%` } },
     { fisica: { [Op.like]: `%${busqueda}%` } },
+    { efecto: { [Op.like]: `%${busqueda}%` } },
   ];
 
   // Si el usuario escribió un número (ej: 15), también buscamos por calidad exacta
@@ -83,14 +85,19 @@ exports.listarAdmin = async (req, res) => {
 exports.crear = async (req, res) => {
   try {
     const datos = {
-      ...req.body,
-      calidad: Number(req.body.calidad) || 1
+      nombre: req.body.nombre || 'Caliz aflijido Loran',
+      lugar: req.body.lugar,
+      forma: req.body.forma,
+      fisica: req.body.fisica,
+      calidad: Number(req.body.calidad) || 1,
+      efecto: req.body.efecto,
+      imagen: req.body.imagen
     };
     const gema = await Gema.create(datos);
     res.status(201).json(procesarImagen(gema));
   } catch (error) {
     console.error('Error en crear gema:', error);
-    res.status(400).json({ error: 'Error al crear la gema' });
+    res.status(400).json({ error: error.errors?.[0]?.message || 'Error al crear la gema' });
   }
 };
 
@@ -104,8 +111,13 @@ exports.actualizar = async (req, res) => {
     }
 
     const datos = {
-      ...req.body,
-      calidad: Number(req.body.calidad) || 1
+      nombre: req.body.nombre || gemaExistente.nombre,
+      lugar: req.body.lugar,
+      forma: req.body.forma,
+      fisica: req.body.fisica,
+      calidad: Number(req.body.calidad) || 1,
+      efecto: req.body.efecto,
+      imagen: req.body.imagen !== undefined ? req.body.imagen : gemaExistente.imagen
     };
 
     await Gema.update(datos, { where: { id } });
@@ -114,7 +126,7 @@ exports.actualizar = async (req, res) => {
     res.json(procesarImagen(gemaActualizada));
   } catch (error) {
     console.error('Error en actualizar gema:', error);
-    res.status(400).json({ error: 'Error al actualizar la gema' });
+    res.status(400).json({ error: error.errors?.[0]?.message || 'Error al actualizar la gema' });
   }
 };
 

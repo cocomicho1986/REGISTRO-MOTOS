@@ -8,6 +8,37 @@ const Gema = sequelize.define('tabla_gema', {
     primaryKey: true,
     autoIncrement: true
   },
+  nombre: {
+    type: DataTypes.STRING(100),
+    allowNull: false,
+    defaultValue: 'Caliz aflijido Loran',
+    validate: {
+      isIn: {
+        args: new Array(new Array(
+          'Caliz aflijido Loran',
+          'Pthumero ihil',
+          'Loran inferior'
+          // Descomentá y completá acá los 15 cálices restantes (acordate de agregar una coma al final de 'Loran inferior'):
+          // , 'Opcion 4'
+          // , 'Opcion 5'
+          // , 'Opcion 6'
+          // , 'Opcion 7'
+          // , 'Opcion 8'
+          // , 'Opcion 9'
+          // , 'Opcion 10'
+          // , 'Opcion 11'
+          // , 'Opcion 12'
+          // , 'Opcion 13'
+          // , 'Opcion 14'
+          // , 'Opcion 15'
+          // , 'Opcion 16'
+          // , 'Opcion 17'
+          // , 'Opcion 18'
+        )),
+        msg: 'Nombre de cáliz no válido'
+      }
+    }
+  },
   lugar: {
     type: DataTypes.STRING(150),
     allowNull: false,
@@ -55,6 +86,17 @@ const Gema = sequelize.define('tabla_gema', {
       max: {
         args: 20,
         msg: 'La calidad máxima es 20'
+      }
+    }
+  },
+   efecto: {
+    type: DataTypes.STRING(30),
+    allowNull: false,
+    defaultValue: 'avezado',
+    validate: {
+      isIn: {
+        args: [['avezado', 'ataque', 'curacion', 'veneno', 'otro']],
+        msg: 'Efecto no válido'
       }
     }
   },

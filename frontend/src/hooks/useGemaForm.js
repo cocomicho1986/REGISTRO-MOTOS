@@ -5,6 +5,9 @@ import api from '../services/api';
 
 const validateSingleField = (fieldName, value) => {
   switch (fieldName) {
+    case 'nombre':
+      if (!value || !value.trim()) return 'El nombre del cáliz es obligatorio';
+      return null;
     case 'lugar':
       if (!value || !value.trim()) return 'El lugar o glifo es obligatorio';
       if (value.trim().length < 2) return 'El lugar debe tener al menos 2 caracteres';
@@ -28,10 +31,12 @@ const validateForm = (gema) => {
 
 export default function useGemaForm() {
   const [gema, setGema] = useState({
+    nombre: 'Caliz aflijido Loran',
     lugar: '',
     forma: 'Radial',
     fisica: 'Si',
     calidad: 1,
+    efecto: 'avezado',
     imagen: null
   });
 
@@ -51,9 +56,11 @@ export default function useGemaForm() {
           if (res.data) {
             setGema({
               ...res.data,
+              nombre: res.data.nombre || 'Caliz aflijido Loran',
               forma: res.data.forma || 'Radial',
               fisica: res.data.fisica || 'Si',
               calidad: res.data.calidad || 1,
+              efecto: res.data.efecto || 'avezado',
               imagen: typeof res.data.imagen === 'string' ? res.data.imagen : null
             });
           } else {
