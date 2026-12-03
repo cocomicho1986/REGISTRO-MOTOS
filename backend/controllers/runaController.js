@@ -42,16 +42,23 @@ const procesarImagen = (runa) => {
   return runaObj;
 };
 
-// Filtro unificado por nombre, lugar o calidad
+// Filtro unificado por nombre, lugar, piso, sub o calidad
 const construirFiltroBusqueda = (busqueda) => {
   if (!busqueda) return {};
-  return {
-    [Op.or]: [
-      { nombre:  { [Op.like]: `%${busqueda}%` } },
-      { lugar:   { [Op.like]: `%${busqueda}%` } },
-      { calidad: { [Op.like]: `%${busqueda}%` } },
-    ],
-  };
+  const condiciones = [
+    { nombre:  { [Op.like]: `%${busqueda}%` } },
+    { lugar:   { [Op.like]: `%${busqueda}%` } },
+    { sub:     { [Op.like]: `%${busqueda}%` } },
+    { calidad: { [Op.like]: `%${busqueda}%` } },
+  ];
+
+  // Si el usuario escribió un número (ej: 3), también buscamos por piso exacto
+  const pisoNum = Number(busqueda);
+  if (!Number.isNaN(pisoNum)) {
+    condiciones.push({ piso: pisoNum });
+  }
+
+  return { [Op.or]: condiciones };
 };
 
 exports.listarPublica = async (req, res) => {
@@ -80,11 +87,19 @@ exports.listarAdmin = async (req, res) => {
 
 exports.crear = async (req, res) => {
   try {
-    const runa = await Runa.create(req.body);
+    const datos = {
+      nombre: req.body.nombre,
+      lugar: req.body.lugar,
+      piso: Number(req.body.piso) || 1,
+      sub: req.body.sub || 'pre-boss',
+      calidad: req.body.calidad,
+      imagen: req.body.imagen
+    };
+    const runa = await Runa.create(datos);
     res.status(201).json(procesarImagen(runa));
   } catch (error) {
     console.error('Error en crear runa:', error);
-    res.status(400).json({ error: 'Error al crear la runa' });
+    res.status(400).json({ error: error.errors?.[0]?.message || 'Error al crear la runa' });
   }
 };
 
@@ -97,13 +112,22 @@ exports.actualizar = async (req, res) => {
       return res.status(404).json({ error: 'Runa no encontrada' });
     }
 
-    await Runa.update(req.body, { where: { id } });
+    const datos = {
+      nombre: req.body.nombre,
+      lugar: req.body.lugar,
+      piso: Number(req.body.piso) || runaExistente.piso || 1,
+      sub: req.body.sub || runaExistente.sub || 'pre-boss',
+      calidad: req.body.calidad,
+      imagen: req.body.imagen !== undefined ? req.body.imagen : runaExistente.imagen
+    };
+
+    await Runa.update(datos, { where: { id } });
 
     const runaActualizada = await Runa.findByPk(id);
     res.json(procesarImagen(runaActualizada));
   } catch (error) {
     console.error('Error en actualizar runa:', error);
-    res.status(400).json({ error: 'Error al actualizar la runa' });
+    res.status(400).json({ error: error.errors?.[0]?.message || 'Error al actualizar la runa' });
   }
 };
 

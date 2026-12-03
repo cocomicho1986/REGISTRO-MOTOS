@@ -2,6 +2,9 @@
 import useRunaForm from '../hooks/useRunaForm';
 import '../assets/styles/components/motoForm.css';
 
+const PISOS = Array.from({ length: 5 }, (_, i) => i + 1);
+const SUBS = ['pre-boss', 'boss', 'bonus'];
+
 export default function RunaForm() {
   const {
     runa,
@@ -64,7 +67,35 @@ export default function RunaForm() {
             {formErrors.lugar && <span className="error-message">{formErrors.lugar}</span>}
           </div>
 
-            <div className="form-group">
+          <div className="form-group">
+            <label className="form-label">Piso (1 a 5):</label>
+            <select
+              name="piso"
+              value={runa.piso || 1}
+              onChange={handleChange}
+              className="form-input"
+            >
+              {PISOS.map((num) => (
+                <option key={num} value={num}>{num}</option>
+              ))}
+            </select>
+          </div>
+
+          <div className="form-group">
+            <label className="form-label">Sub:</label>
+            <select
+              name="sub"
+              value={runa.sub || 'pre-boss'}
+              onChange={handleChange}
+              className="form-input"
+            >
+              {SUBS.map((s) => (
+                <option key={s} value={s}>{s}</option>
+              ))}
+            </select>
+          </div>
+
+          <div className="form-group">
             <label className="form-label">Calidad:</label>
             <input
               name="calidad"

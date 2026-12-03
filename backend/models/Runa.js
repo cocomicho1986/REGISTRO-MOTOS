@@ -31,7 +31,33 @@ const Runa = sequelize.define('tabla_runa', {
       }
     }
   },
-   calidad: {
+  piso: {
+    type: DataTypes.INTEGER,
+    allowNull: false,
+    defaultValue: 1,
+    validate: {
+      min: {
+        args: 1,
+        msg: 'El piso mínimo es 1'
+      },
+      max: {
+        args: 5,
+        msg: 'El piso máximo es 5'
+      }
+    }
+  },
+  sub: {
+    type: DataTypes.STRING(20),
+    allowNull: false,
+    defaultValue: 'pre-boss',
+    validate: {
+      isIn: {
+        args: [['pre-boss', 'boss', 'bonus']],
+        msg: 'Sub no válido'
+      }
+    }
+  },
+  calidad: {
     type: DataTypes.STRING(50),
     allowNull: true,
     validate: {

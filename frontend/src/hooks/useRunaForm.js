@@ -36,6 +36,8 @@ export default function useRunaForm() {
   const [runa, setRuna] = useState({
     nombre: '',
     lugar: '',
+    piso: 1,
+    sub: 'pre-boss',
     calidad: '',
     imagen: null
   });
@@ -56,6 +58,8 @@ export default function useRunaForm() {
           if (res.data) {
             setRuna({
               ...res.data,
+              piso: res.data.piso || 1,
+              sub: res.data.sub || 'pre-boss',
               imagen: typeof res.data.imagen === 'string' ? res.data.imagen : null
             });
           } else {
@@ -85,7 +89,8 @@ export default function useRunaForm() {
       };
       reader.readAsDataURL(file);
     } else {
-      setRuna(prev => ({ ...prev, [name]: value }));
+      const parsedValue = name === 'piso' ? Number(value) : value;
+      setRuna(prev => ({ ...prev, [name]: parsedValue }));
     }
 
     if (formErrors[name]) {

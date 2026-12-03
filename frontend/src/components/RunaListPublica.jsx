@@ -18,7 +18,7 @@ export default function RunaListPublica() {
       <div className="search-container-publica">
         <input
           type="text"
-          placeholder="Buscar por nombre, lugar o calidad..."
+          placeholder="Buscar por nombre, lugar, piso, sub o calidad..."
           value={busqueda}
           onChange={(e) => setBusqueda(e.target.value)}
           className="search-input-publica"
@@ -35,6 +35,8 @@ export default function RunaListPublica() {
                 <tr>
                   <th>Nombre</th>
                   <th>Lugar</th>
+                  <th>Piso</th>
+                  <th>Sub</th>
                   <th>Calidad</th>
                   <th>Imagen</th>
                 </tr>
@@ -45,6 +47,8 @@ export default function RunaListPublica() {
                     <tr key={runa.id}>
                       <td data-label="Nombre">{runa.nombre || '—'}</td>
                       <td data-label="Lugar">{runa.lugar || '—'}</td>
+                      <td data-label="Piso">{runa.piso ?? '—'}</td>
+                      <td data-label="Sub">{runa.sub || '—'}</td>
                       <td data-label="Calidad">{runa.calidad || '—'}</td>
                       <td data-label="Imagen" style={{ textAlign: 'center' }}>
                         {runa.imagen ? (
@@ -61,7 +65,7 @@ export default function RunaListPublica() {
                   ))
                 ) : (
                   <tr>
-                    <td colSpan="4" className="table-empty-publica">No hay runas registradas.</td>
+                    <td colSpan="6" className="table-empty-publica">No hay runas registradas.</td>
                   </tr>
                 )}
               </tbody>
