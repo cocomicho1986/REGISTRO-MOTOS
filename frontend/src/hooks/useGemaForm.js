@@ -33,6 +33,8 @@ export default function useGemaForm() {
   const [gema, setGema] = useState({
     nombre: 'Caliz aflijido Loran',
     lugar: '',
+    piso: 1,
+    sub: 'pre-boss', // <-- 1. AGREGADO ACÁ (valor por defecto al crear)
     forma: 'Radial',
     fisica: 'Si',
     calidad: 1,
@@ -57,6 +59,8 @@ export default function useGemaForm() {
             setGema({
               ...res.data,
               nombre: res.data.nombre || 'Caliz aflijido Loran',
+              piso: res.data.piso || 1,
+              sub: res.data.sub || 'pre-boss', // <-- 2. AGREGADO ACÁ (al cargar para editar)
               forma: res.data.forma || 'Radial',
               fisica: res.data.fisica || 'Si',
               calidad: res.data.calidad || 1,
@@ -90,7 +94,7 @@ export default function useGemaForm() {
       };
       reader.readAsDataURL(file);
     } else {
-      const parsedValue = name === 'calidad' ? Number(value) : value;
+      const parsedValue = (name === 'calidad' || name === 'piso') ? Number(value) : value;
       setGema(prev => ({ ...prev, [name]: parsedValue }));
     }
 

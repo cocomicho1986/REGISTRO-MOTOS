@@ -18,7 +18,7 @@ export default function GemaListPublica() {
       <div className="search-container-publica">
         <input
           type="text"
-          placeholder="Buscar por nombre, lugar, forma, física, calidad o efecto..."
+          placeholder="Buscar por nombre, lugar, piso, forma, física, calidad o efecto..."
           value={busqueda}
           onChange={(e) => setBusqueda(e.target.value)}
           className="search-input-publica"
@@ -35,6 +35,8 @@ export default function GemaListPublica() {
                 <tr>
                   <th>Nombre</th>
                   <th>Lugar</th>
+                  <th>Piso</th>
+                  <th>Sub</th>
                   <th>Forma</th>
                   <th>Física</th>
                   <th>Calidad</th>
@@ -48,6 +50,8 @@ export default function GemaListPublica() {
                     <tr key={gema.id}>
                       <td data-label="Nombre">{gema.nombre || '—'}</td>
                       <td data-label="Lugar">{gema.lugar || '—'}</td>
+                      <td data-label="Piso">{gema.piso ?? '—'}</td>
+                      <td data-label="Sub">{gema.sub || '—'}</td>
                       <td data-label="Forma">{gema.forma || '—'}</td>
                       <td data-label="Física">{gema.fisica || '—'}</td>
                       <td data-label="Calidad">{gema.calidad ?? '—'}</td>
@@ -67,7 +71,7 @@ export default function GemaListPublica() {
                   ))
                 ) : (
                   <tr>
-                    <td colSpan="7" className="table-empty-publica">No hay gemas registradas.</td>
+                    <td colSpan="9" className="table-empty-publica">No hay gemas registradas.</td>
                   </tr>
                 )}
               </tbody>

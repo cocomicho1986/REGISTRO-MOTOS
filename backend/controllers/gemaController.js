@@ -38,21 +38,23 @@ const procesarImagen = (gema) => {
   return gemaObj;
 };
 
-// Filtro unificado por nombre, lugar, forma, física, efecto o calidad
+// Filtro unificado por nombre, lugar, forma, física, efecto, calidad o piso
 const construirFiltroBusqueda = (busqueda) => {
   if (!busqueda) return {};
   const condiciones = [
     { nombre: { [Op.like]: `%${busqueda}%` } },
     { lugar:  { [Op.like]: `%${busqueda}%` } },
+    { sub:    { [Op.like]: `%${busqueda}%` } },
     { forma:  { [Op.like]: `%${busqueda}%` } },
     { fisica: { [Op.like]: `%${busqueda}%` } },
     { efecto: { [Op.like]: `%${busqueda}%` } },
   ];
 
-  // Si el usuario escribió un número (ej: 15), también buscamos por calidad exacta
-  const calidadNum = Number(busqueda);
-  if (!Number.isNaN(calidadNum)) {
-    condiciones.push({ calidad: calidadNum });
+  // Si el usuario escribió un número (ej: 3 o 15), buscamos por calidad o piso exacto
+  const num = Number(busqueda);
+  if (!Number.isNaN(num)) {
+    condiciones.push({ calidad: num });
+    condiciones.push({ piso: num });
   }
 
   return { [Op.or]: condiciones };
@@ -87,6 +89,8 @@ exports.crear = async (req, res) => {
     const datos = {
       nombre: req.body.nombre || 'Caliz aflijido Loran',
       lugar: req.body.lugar,
+      piso: Number(req.body.piso) || 1,
+      sub: req.body.sub || 'pre-boss',
       forma: req.body.forma,
       fisica: req.body.fisica,
       calidad: Number(req.body.calidad) || 1,
@@ -113,6 +117,8 @@ exports.actualizar = async (req, res) => {
     const datos = {
       nombre: req.body.nombre || gemaExistente.nombre,
       lugar: req.body.lugar,
+      piso: Number(req.body.piso) || gemaExistente.piso || 1,
+      sub: req.body.sub || gemaExistente.sub || 'pre-boss',
       forma: req.body.forma,
       fisica: req.body.fisica,
       calidad: Number(req.body.calidad) || 1,

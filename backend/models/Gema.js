@@ -45,16 +45,32 @@ const Gema = sequelize.define('tabla_gema', {
       }
     }
   },
+
   lugar: {
     type: DataTypes.STRING(150),
     allowNull: false,
     validate: {
-      notEmpty: {
-        msg: 'El lugar o glifo es obligatorio'
-      },
-      len: {
-        args: new Array(2, 150),
-        msg: 'El lugar debe tener entre 2 y 150 caracteres'
+      notEmpty: { msg: 'El lugar o glifo es obligatorio' },
+      len: { args: [2, 150], msg: 'El lugar debe tener entre 2 y 150 caracteres' }
+    }
+  },
+  piso: {
+    type: DataTypes.INTEGER,
+    allowNull: false,
+    defaultValue: 1,
+    validate: {
+      min: { args: 1, msg: 'El piso mínimo es 1' },
+      max: { args: 5, msg: 'El piso máximo es 5' }
+    }
+  },
+  sub: {
+    type: DataTypes.STRING(20),
+    allowNull: false,
+    defaultValue: 'pre-boss',
+    validate: {
+      isIn: {
+        args: [['pre-boss', 'boss', 'bonus']],
+        msg: 'Sub no válido'
       }
     }
   },
@@ -63,10 +79,7 @@ const Gema = sequelize.define('tabla_gema', {
     allowNull: false,
     defaultValue: 'Radial',
     validate: {
-      isIn: {
-        args: new Array(new Array('Radial', 'Triangular', 'Menguada', 'Circular', 'Sin forma')),
-        msg: 'Forma no válida'
-      }
+      isIn: { args: [['Radial', 'Triangular', 'Menguada', 'Circular', 'Sin forma']], msg: 'Forma no válida' }
     }
   },
   fisica: {
@@ -74,10 +87,7 @@ const Gema = sequelize.define('tabla_gema', {
     allowNull: false,
     defaultValue: 'Si',
     validate: {
-      isIn: {
-        args: new Array(new Array('Si', 'No')),
-        msg: 'El campo física debe ser Si o No'
-      }
+      isIn: { args: [['Si', 'No']], msg: 'El campo física debe ser Si o No' }
     }
   },
   calidad: {
@@ -85,25 +95,16 @@ const Gema = sequelize.define('tabla_gema', {
     allowNull: false,
     defaultValue: 1,
     validate: {
-      min: {
-        args: 1,
-        msg: 'La calidad mínima es 1'
-      },
-      max: {
-        args: 20,
-        msg: 'La calidad máxima es 20'
-      }
+      min: { args: 1, msg: 'La calidad mínima es 1' },
+      max: { args: 20, msg: 'La calidad máxima es 20' }
     }
   },
-   efecto: {
+  efecto: {
     type: DataTypes.STRING(30),
     allowNull: false,
     defaultValue: 'avezado',
     validate: {
-      isIn: {
-        args: [['avezado', 'ataque', 'curacion', 'veneno', 'otro']],
-        msg: 'Efecto no válido'
-      }
+      isIn: { args: [['avezado', 'ataque', 'curacion', 'veneno', 'otro']], msg: 'Efecto no válido' }
     }
   },
   imagen: {

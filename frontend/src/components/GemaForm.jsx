@@ -29,9 +29,12 @@ const NOMBRES_CALIZ = [
    'Gran caliz de Isz siniestro',
    'Gran caliz de Pthumeru Ihil',
 ];
+
+const PISOS = [1, 2, 3, 4, 5];
 const FORMAS = ['Radial', 'Triangular', 'Menguada', 'Circular', 'Sin forma'];
 const EFECTOS = ['avezado', 'ataque', 'curacion', 'veneno', 'otro'];
 const CALIDADES = Array.from({ length: 20 }, (_, i) => i + 1);
+const SUBS = ['pre-boss', 'boss', 'bonus'];
 
 export default function GemaForm() {
   const {
@@ -95,6 +98,34 @@ export default function GemaForm() {
               className={`form-input ${formErrors.lugar ? 'error' : ''}`}
             />
             {formErrors.lugar && <span className="error-message">{formErrors.lugar}</span>}
+          </div>
+
+          <div className="form-group">
+            <label className="form-label">Piso (1 a 5):</label>
+            <select
+              name="piso"
+              value={gema.piso || 1}
+              onChange={handleChange}
+              className="form-input"
+            >
+              {PISOS.map((num) => (
+                <option key={num} value={num}>{num}</option>
+              ))}
+            </select>
+          </div>
+
+           <div className="form-group">
+            <label className="form-label">Sub:</label>
+            <select
+              name="sub"
+              value={gema.sub || 'pre-boss'}
+              onChange={handleChange}
+              className="form-input"
+            >
+              {SUBS.map((s) => (
+                <option key={s} value={s}>{s}</option>
+              ))}
+            </select>
           </div>
 
           <div className="form-group">
