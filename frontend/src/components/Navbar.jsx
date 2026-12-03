@@ -41,6 +41,18 @@ export default function Navbar() {
             Runas
           </button>
           <button
+            onClick={() => navigate('/admin/rocas')}
+            className={`nav-link ${location.pathname.startsWith('/admin/rocas') ? 'active' : ''}`}
+          >
+            Rocas
+          </button>
+           <button
+            onClick={() => navigate('/admin/armas')}
+            className={`nav-link ${location.pathname.startsWith('/admin/armas') ? 'active' : ''}`}
+          >
+            Armas
+          </button>
+          <button
             onClick={() => navigate('/admin/motos')}
             className={`nav-link ${location.pathname.startsWith('/admin/motos') ? 'active' : ''}`}
           >

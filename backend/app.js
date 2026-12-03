@@ -141,8 +141,10 @@ async function initDatabase() {
 // ========================================
 app.use('/api/auth', require('./routes/authRoutes'));
 app.use('/api/motos', require('./routes/motoRoutes'));
-app.use('/api/runas', require('./routes/runaRoutes')); // ← AGREGAR ESTA LÍNEA
+app.use('/api/runas', require('./routes/runaRoutes'));
 app.use('/api/gemas', require('./routes/gemaRoutes'));
+app.use('/api/rocas', require('./routes/rocaRoutes'));
+app.use('/api/armas', require('./routes/armaRoutes'));
 app.use('/api/usuarios', require('./routes/usuarioRoutes'));
 
 app.get('/api', (req, res) => {

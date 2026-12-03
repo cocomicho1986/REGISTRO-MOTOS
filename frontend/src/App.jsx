@@ -16,6 +16,12 @@ import GemaForm from './components/GemaForm';
 import RunaListPublica from './components/RunaListPublica';
 import RunaListAdmin from './components/RunaListAdmin';
 import RunaForm from './components/RunaForm';
+import RocaListPublica from './components/RocaListPublica';
+import RocaListAdmin from './components/RocaListAdmin';
+import RocaForm from './components/RocaForm';
+import ArmaListPublica from './components/ArmaListPublica';
+import ArmaListAdmin from './components/ArmaListAdmin';
+import ArmaForm from './components/ArmaForm';
 import UsuarioListAdmin from './components/UsuarioListAdmin';
 import UsuarioForm from './components/UsuarioForm';
 import './assets/styles/layout/app.css';
@@ -73,16 +79,16 @@ function AppContent() {
           path="/roca" 
           element={
             <PublicRoute>
-              <div style={{ textAlign: 'center', padding: '40px' }}>Sección Roca en construcción</div>
+              <RocaListPublica />
             </PublicRoute>
           } 
         />
 
-        <Route 
+       <Route 
           path="/arma" 
           element={
             <PublicRoute>
-              <div style={{ textAlign: 'center', padding: '40px' }}>Sección Arma en construcción</div>
+              <ArmaListPublica />
             </PublicRoute>
           } 
         />
@@ -135,6 +141,58 @@ function AppContent() {
           element={
             <PrivateRoute>
               <RunaForm />
+            </PrivateRoute>
+          } 
+        />
+
+        {/* Rutas Admin: Rocas */}
+        <Route 
+          path="/admin/rocas" 
+          element={
+            <PrivateRoute>
+              <RocaListAdmin />
+            </PrivateRoute>
+          } 
+        />
+        <Route 
+          path="/admin/rocas/nueva" 
+          element={
+            <PrivateRoute>
+              <RocaForm />
+            </PrivateRoute>
+          } 
+        />
+        <Route 
+          path="/admin/rocas/editar/:id" 
+          element={
+            <PrivateRoute>
+              <RocaForm />
+            </PrivateRoute>
+          } 
+        />
+
+         {/* Rutas Admin: Armas */}
+        <Route 
+          path="/admin/armas" 
+          element={
+            <PrivateRoute>
+              <ArmaListAdmin />
+            </PrivateRoute>
+          } 
+        />
+        <Route 
+          path="/admin/armas/nueva" 
+          element={
+            <PrivateRoute>
+              <ArmaForm />
+            </PrivateRoute>
+          } 
+        />
+        <Route 
+          path="/admin/armas/editar/:id" 
+          element={
+            <PrivateRoute>
+              <ArmaForm />
             </PrivateRoute>
           } 
         />
